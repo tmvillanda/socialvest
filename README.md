@@ -64,7 +64,7 @@ Kebijakan Privasi, serta catatan privasi yang jujur (tanpa toggle palsu).
 |---|---|---|
 | ![Profil](docs/screenshots/06_profile.png) | ![Settings](docs/screenshots/13_settings.png) | ![Dark](docs/screenshots/14_home_dark.png) |
 
-| Unduh laporan | Hasil laporan (PNG) |
+| Unduh laporan | Hasil laporan (TXT) |
 |---|---|
 | ![Dialog laporan](docs/screenshots/19_report_dialog.png) | ![Laporan](docs/screenshots/20_report_result.png) |
 

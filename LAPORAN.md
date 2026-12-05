@@ -140,7 +140,7 @@ laporan (TXT/PDF/PNG) dengan opsi menyertakan riwayat transaksi.
 
 ![Dialog laporan](docs/screenshots/19_report_dialog.png)
 
-![Hasil laporan PNG](docs/screenshots/20_report_result.png)
+![Hasil laporan TXT](docs/screenshots/20_report_result.png)
 
 ### 5.3 Social
 
