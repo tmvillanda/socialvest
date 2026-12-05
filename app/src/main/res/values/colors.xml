@@ -1,27 +1,45 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Brand: navy primary, emerald secondary (light theme) -->
-    <color name="primary">#0F2C59</color>
+    <!-- Brand: violet primary, lavender accents (light theme). -->
+    <color name="primary">#5B3DF5</color>
     <color name="on_primary">#FFFFFF</color>
-    <color name="primary_container">#DCE7FB</color>
-    <color name="on_primary_container">#0A1F44</color>
+    <color name="primary_container">#EDE8FF</color>
+    <color name="on_primary_container">#2A1B6B</color>
 
-    <color name="secondary">#0E9F6E</color>
+    <color name="secondary">#7C5CFF</color>
     <color name="on_secondary">#FFFFFF</color>
-    <color name="secondary_container">#D1FAE5</color>
-    <color name="on_secondary_container">#065F46</color>
+    <color name="secondary_container">#E7DFFF</color>
+    <color name="on_secondary_container">#34216F</color>
 
     <color name="surface">#FFFFFF</color>
-    <color name="on_surface">#101828</color>
-    <color name="surface_variant">#EEF2F6</color>
-    <color name="on_surface_variant">#5A6675</color>
-    <color name="background">#F6F8FB</color>
-    <color name="outline">#D0D5DD</color>
+    <color name="on_surface">#14121F</color>
+    <color name="surface_variant">#F4F1FB</color>
+    <color name="on_surface_variant">#5B5670</color>
+    <color name="background">#F6F5FB</color>
+    <color name="outline">#E1DCF0</color>
+
+    <color name="surface_container_lowest">#FFFFFF</color>
+    <color name="surface_container_low">#FAF8FF</color>
+    <color name="surface_container">#F4F1FB</color>
+    <color name="surface_container_high">#EEEAF8</color>
+    <color name="surface_container_highest">#E7E2F3</color>
+
+    <!-- Hero / signature surfaces -->
+    <color name="hero_start">#6D4AF5</color>
+    <color name="hero_end">#A855F7</color>
+    <color name="hero_on">#FFFFFF</color>
+    <color name="hero_on_muted">#E9E2FF</color>
+    <color name="icon_tile_bg">#EDE8FF</color>
+    <color name="icon_tile_on">#5B3DF5</color>
+    <color name="dock">#FFFFFF</color>
+    <color name="dialog_surface">#FFFFFF</color>
+    <color name="splash_start">#4C1D95</color>
+    <color name="splash_end">#7C3AED</color>
 
     <!-- Semantic colours: always paired with text or icons, never colour alone -->
-    <color name="gain">#12B76A</color>
-    <color name="loss">#F04438</color>
-    <color name="warning">#F79009</color>
+    <color name="gain">#0E9F6E</color>
+    <color name="loss">#E11D48</color>
+    <color name="warning">#D97706</color>
 
     <color name="white">#FFFFFF</color>
     <color name="black">#000000</color>

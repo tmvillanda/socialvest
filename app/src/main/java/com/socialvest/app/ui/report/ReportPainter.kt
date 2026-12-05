@@ -594,8 +594,8 @@ class ReportPainter {
         val TEXT = 0xFF101828.toInt()
         val SECONDARY = 0xFF5A6675.toInt()
         val DIVIDER = 0xFFE4E7EC.toInt()
-        val CARD = 0xFFF2F6FA.toInt()
-        val BRAND = 0xFF0F2C59.toInt()
+        val CARD = 0xFFF4F1FB.toInt()
+        val BRAND = 0xFF5B3DF5.toInt()
         val GAIN = 0xFF12B76A.toInt()
         val LOSS = 0xFFF04438.toInt()
     }

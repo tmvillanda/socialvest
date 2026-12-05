@@ -1,24 +1,42 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Dark theme surfaces. Brand hue is preserved, values are adjusted for contrast. -->
-    <color name="primary">#9DB8E8</color>
-    <color name="on_primary">#0A1F44</color>
-    <color name="primary_container">#1E3358</color>
-    <color name="on_primary_container">#DCE7FB</color>
+    <!-- Dark theme: deep navy surfaces with violet accents. -->
+    <color name="primary">#6D4AF5</color>
+    <color name="on_primary">#FFFFFF</color>
+    <color name="primary_container">#2A1E52</color>
+    <color name="on_primary_container">#E7DEFF</color>
 
-    <color name="secondary">#34D399</color>
-    <color name="on_secondary">#04281C</color>
-    <color name="secondary_container">#0B3B2E</color>
-    <color name="on_secondary_container">#D1FAE5</color>
+    <color name="secondary">#A78BFA</color>
+    <color name="on_secondary">#1A1030</color>
+    <color name="secondary_container">#2E2350</color>
+    <color name="on_secondary_container">#D9CCFF</color>
 
-    <color name="surface">#0B1220</color>
-    <color name="on_surface">#E6EAF0</color>
-    <color name="surface_variant">#1A2432</color>
-    <color name="on_surface_variant">#98A2B3</color>
-    <color name="background">#070C14</color>
-    <color name="outline">#2A3646</color>
+    <color name="surface">#0D1220</color>
+    <color name="on_surface">#F5F7FA</color>
+    <color name="surface_variant">#141A2A</color>
+    <color name="on_surface_variant">#97A0B5</color>
+    <color name="background">#070B14</color>
+    <color name="outline">#263048</color>
 
-    <color name="gain">#32D583</color>
-    <color name="loss">#FDA29B</color>
-    <color name="warning">#FDB022</color>
+    <color name="surface_container_lowest">#070B14</color>
+    <color name="surface_container_low">#0B101C</color>
+    <color name="surface_container">#121828</color>
+    <color name="surface_container_high">#182034</color>
+    <color name="surface_container_highest">#1E2740</color>
+
+    <!-- Hero / signature surfaces -->
+    <color name="hero_start">#6D4AF5</color>
+    <color name="hero_end">#A855F7</color>
+    <color name="hero_on">#FFFFFF</color>
+    <color name="hero_on_muted">#E9E2FF</color>
+    <color name="icon_tile_bg">#241A3F</color>
+    <color name="icon_tile_on">#C4B5FD</color>
+    <color name="dock">#121828</color>
+    <color name="dialog_surface">#141A2A</color>
+    <color name="splash_start">#2E1065</color>
+    <color name="splash_end">#7C3AED</color>
+
+    <color name="gain">#34D399</color>
+    <color name="loss">#FB7185</color>
+    <color name="warning">#FBBF24</color>
 </resources>

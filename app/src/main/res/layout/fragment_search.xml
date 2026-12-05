@@ -16,7 +16,7 @@
 
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/input_search"
-            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+            style="@style/Widget.Socialvest.TextInputLayout"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:hint="@string/search_hint"
@@ -53,21 +53,24 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:checked="true"
-                    android:text="@string/search_filter_all" />
+                    android:text="@string/search_filter_all"
+                    app:chipCornerRadius="999dp" />
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chip_stock"
                     style="@style/Widget.Material3.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/search_filter_stock" />
+                    android:text="@string/search_filter_stock"
+                    app:chipCornerRadius="999dp" />
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chip_crypto"
                     style="@style/Widget.Material3.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/search_filter_crypto" />
+                    android:text="@string/search_filter_crypto"
+                    app:chipCornerRadius="999dp" />
 
             </com.google.android.material.chip.ChipGroup>
 
@@ -141,7 +144,7 @@
         android:clipToPadding="false"
         android:paddingHorizontal="@dimen/spacing_large"
         android:paddingTop="@dimen/spacing_xs"
-        android:paddingBottom="@dimen/spacing_medium"
+        android:paddingBottom="120dp"
         tools:itemCount="5"
         tools:listitem="@layout/item_market" />
 

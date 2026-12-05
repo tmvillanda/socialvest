@@ -4,7 +4,7 @@
     android:id="@+id/drawer_header"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="?attr/colorSurfaceVariant"
+    android:background="@drawable/bg_hero_gradient"
     android:clickable="true"
     android:focusable="true"
     android:gravity="center_vertical"
@@ -24,7 +24,7 @@
             android:layout_height="match_parent"
             android:gravity="center"
             android:textAppearance="@style/TextAppearance.Material3.TitleLarge"
-            android:textColor="?attr/colorOnPrimaryContainer"
+            android:textColor="@color/hero_on"
             android:textStyle="bold"
             tools:text="AD" />
 
@@ -44,7 +44,7 @@
             android:ellipsize="end"
             android:maxLines="1"
             android:textAppearance="@style/TextAppearance.Socialvest.SectionTitle"
-            android:textColor="?attr/colorOnSurface"
+            android:textColor="@color/hero_on"
             tools:text="Akun Demo" />
 
         <TextView
@@ -55,7 +55,7 @@
             android:ellipsize="end"
             android:maxLines="1"
             android:textAppearance="@style/TextAppearance.Socialvest.Caption"
-            android:textColor="?attr/colorOnSurfaceVariant"
+            android:textColor="@color/hero_on_muted"
             tools:text="\@demo1" />
 
         <TextView
@@ -66,7 +66,7 @@
             android:ellipsize="end"
             android:maxLines="1"
             android:textAppearance="@style/TextAppearance.Socialvest.Caption"
-            android:textColor="?attr/colorOnSurfaceVariant"
+            android:textColor="@color/hero_on_muted"
             tools:text="demo1@socialvest.test" />
 
     </LinearLayout>

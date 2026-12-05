@@ -11,8 +11,10 @@
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
+        android:background="@android:color/transparent"
         app:navigationContentDescription="@string/back"
         app:navigationIcon="@drawable/ic_back"
+        app:titleTextAppearance="@style/TextAppearance.Socialvest.ScreenTitle"
         app:title="@string/social_detail_title" />
 
     <androidx.core.widget.NestedScrollView
@@ -67,7 +69,7 @@
                             android:layout_height="match_parent"
                             android:gravity="center"
                             android:textAppearance="@style/TextAppearance.Material3.TitleSmall"
-                            android:textColor="?attr/colorOnPrimaryContainer"
+                            android:textColor="@color/hero_on"
                             android:textStyle="bold"
                             tools:text="TM" />
 
@@ -240,7 +242,7 @@
 
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/input_comment"
-            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+            style="@style/Widget.Socialvest.TextInputLayout"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"

@@ -12,7 +12,7 @@
         android:orientation="vertical"
         android:paddingHorizontal="@dimen/spacing_large"
         android:paddingTop="@dimen/spacing_large"
-        android:paddingBottom="@dimen/spacing_xlarge">
+        android:paddingBottom="120dp">
 
         <com.google.android.material.progressindicator.CircularProgressIndicator
             android:id="@+id/progress_profile"
@@ -44,7 +44,7 @@
                     android:layout_height="match_parent"
                     android:gravity="center"
                     android:textAppearance="@style/TextAppearance.Material3.TitleLarge"
-                    android:textColor="?attr/colorOnPrimaryContainer"
+                    android:textColor="@color/hero_on"
                     android:textStyle="bold"
                     tools:text="TM" />
 

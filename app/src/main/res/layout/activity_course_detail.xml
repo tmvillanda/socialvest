@@ -11,8 +11,10 @@
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
+        android:background="@android:color/transparent"
         app:navigationContentDescription="@string/back"
         app:navigationIcon="@drawable/ic_back"
+        app:titleTextAppearance="@style/TextAppearance.Socialvest.ScreenTitle"
         app:title="@string/course_detail_title" />
 
     <androidx.core.widget.NestedScrollView
@@ -47,38 +49,30 @@
                 android:visibility="gone"
                 tools:visibility="visible">
 
-                <com.google.android.material.card.MaterialCardView
+                <FrameLayout
                     android:layout_width="match_parent"
                     android:layout_height="180dp"
-                    app:cardBackgroundColor="?attr/colorPrimaryContainer"
-                    app:cardCornerRadius="@dimen/card_corner_radius"
-                    app:cardElevation="0dp">
+                    android:background="@drawable/bg_hero_gradient">
 
-                    <FrameLayout
+                    <TextView
+                        android:id="@+id/text_thumbnail_fallback"
                         android:layout_width="match_parent"
-                        android:layout_height="match_parent">
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:textAppearance="?attr/textAppearanceHeadlineLarge"
+                        android:textColor="@color/hero_on"
+                        android:textStyle="bold"
+                        tools:text="IP" />
 
-                        <TextView
-                            android:id="@+id/text_thumbnail_fallback"
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:gravity="center"
-                            android:textAppearance="?attr/textAppearanceHeadlineLarge"
-                            android:textColor="?attr/colorOnPrimaryContainer"
-                            android:textStyle="bold"
-                            tools:text="IP" />
+                    <ImageView
+                        android:id="@+id/image_thumbnail"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:contentDescription="@string/course_detail_thumbnail_desc"
+                        android:scaleType="centerCrop"
+                        android:visibility="gone" />
 
-                        <ImageView
-                            android:id="@+id/image_thumbnail"
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:contentDescription="@string/course_detail_thumbnail_desc"
-                            android:scaleType="centerCrop"
-                            android:visibility="gone" />
-
-                    </FrameLayout>
-
-                </com.google.android.material.card.MaterialCardView>
+                </FrameLayout>
 
                 <TextView
                     android:id="@+id/text_title"

@@ -12,7 +12,7 @@
         android:orientation="vertical"
         android:paddingHorizontal="@dimen/spacing_large"
         android:paddingTop="@dimen/spacing_xlarge"
-        android:paddingBottom="@dimen/spacing_xlarge">
+        android:paddingBottom="120dp">
 
         <ImageView
             android:id="@+id/placeholder_icon"

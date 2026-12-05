@@ -24,7 +24,7 @@
             android:background="@drawable/bg_avatar"
             android:gravity="center"
             android:textAppearance="@style/TextAppearance.Material3.TitleSmall"
-            android:textColor="?attr/colorOnPrimaryContainer"
+            android:textColor="@color/hero_on"
             android:textStyle="bold"
             tools:text="1" />
 

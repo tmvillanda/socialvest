@@ -12,7 +12,7 @@
         android:layout_height="match_parent"
         android:clipToPadding="false"
         android:fillViewport="true"
-        android:paddingBottom="96dp">
+        android:paddingBottom="120dp">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -29,34 +29,29 @@
                 android:textAppearance="@style/TextAppearance.Socialvest.Caption"
                 android:textColor="?attr/colorOnSurfaceVariant" />
 
-            <com.google.android.material.card.MaterialCardView
+            <LinearLayout
                 android:id="@+id/card_summary"
-                style="@style/Widget.Socialvest.Card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/spacing_medium"
-                app:cardBackgroundColor="?attr/colorPrimaryContainer">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="@dimen/spacing_medium">
+                android:background="@drawable/bg_hero_gradient"
+                android:orientation="vertical"
+                android:padding="@dimen/spacing_large">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/invest_value_label"
-                        android:textAppearance="@style/TextAppearance.Socialvest.Caption"
-                        android:textColor="?attr/colorOnPrimaryContainer" />
+                        android:textAppearance="@style/TextAppearance.Socialvest.HeroLabel"
+                        android:textColor="@color/hero_on_muted" />
 
                     <TextView
                         android:id="@+id/text_total_value"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/spacing_xs"
-                        android:textAppearance="@style/TextAppearance.Material3.HeadlineMedium"
-                        android:textColor="?attr/colorOnPrimaryContainer"
+                        android:textAppearance="@style/TextAppearance.Socialvest.HeroValue"
+                        android:textColor="@color/hero_on"
                         android:textStyle="bold"
                         tools:text="Rp12.500.000" />
 
@@ -78,14 +73,14 @@
                                 android:layout_height="wrap_content"
                                 android:text="@string/invest_cost_label"
                                 android:textAppearance="@style/TextAppearance.Socialvest.Caption"
-                                android:textColor="?attr/colorOnPrimaryContainer" />
+                                android:textColor="@color/hero_on" />
 
                             <TextView
                                 android:id="@+id/text_total_cost"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:textAppearance="@style/TextAppearance.Socialvest.SectionTitle"
-                                android:textColor="?attr/colorOnPrimaryContainer"
+                                android:textColor="@color/hero_on"
                                 tools:text="Rp10.000.000" />
 
                         </LinearLayout>
@@ -101,7 +96,7 @@
                                 android:layout_height="wrap_content"
                                 android:text="@string/invest_unrealized_label"
                                 android:textAppearance="@style/TextAppearance.Socialvest.Caption"
-                                android:textColor="?attr/colorOnPrimaryContainer" />
+                                android:textColor="@color/hero_on" />
 
                             <TextView
                                 android:id="@+id/text_unrealized"
@@ -124,11 +119,11 @@
                             android:id="@+id/text_return"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:background="@drawable/bg_chip"
+                            android:background="@drawable/bg_chip_on_hero"
                             android:paddingHorizontal="@dimen/spacing_small"
                             android:paddingVertical="@dimen/spacing_xs"
                             android:textAppearance="@style/TextAppearance.Socialvest.Caption"
-                            android:textColor="?attr/colorOnSecondaryContainer"
+                            android:textColor="@color/hero_on"
                             tools:text="Return +25,00%" />
 
                         <TextView
@@ -140,14 +135,12 @@
                             android:layout_weight="1"
                             android:gravity="end"
                             android:textAppearance="@style/TextAppearance.Socialvest.Caption"
-                            android:textColor="?attr/colorOnPrimaryContainer"
+                            android:textColor="@color/hero_on_muted"
                             tools:text="Realisasi +Rp500.000" />
 
                     </LinearLayout>
 
-                </LinearLayout>
-
-            </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -298,8 +291,14 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|end"
-        android:layout_margin="@dimen/spacing_large"
+        android:layout_marginStart="@dimen/spacing_large"
+        android:layout_marginTop="@dimen/spacing_large"
+        android:layout_marginEnd="@dimen/spacing_large"
+        android:layout_marginBottom="120dp"
         android:text="@string/invest_add_asset"
-        app:icon="@drawable/ic_add" />
+        android:textColor="?attr/colorOnPrimary"
+        app:backgroundTint="?attr/colorPrimary"
+        app:icon="@drawable/ic_add"
+        app:iconTint="?attr/colorOnPrimary" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

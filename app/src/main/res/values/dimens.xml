@@ -10,6 +10,10 @@
     <dimen name="icon_large">48dp</dimen>
     <dimen name="touch_target_min">48dp</dimen>
 
-    <dimen name="card_corner_radius">20dp</dimen>
+    <dimen name="card_corner_radius">24dp</dimen>
+    <dimen name="hero_corner_radius">28dp</dimen>
+    <dimen name="button_corner_radius">16dp</dimen>
+    <dimen name="icon_tile_size">44dp</dimen>
+    <dimen name="dock_margin">16dp</dimen>
     <dimen name="content_max_width">560dp</dimen>
 </resources>

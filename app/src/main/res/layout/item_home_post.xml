@@ -33,7 +33,7 @@
                     android:layout_height="match_parent"
                     android:gravity="center"
                     android:textAppearance="@style/TextAppearance.Material3.LabelMedium"
-                    android:textColor="?attr/colorOnPrimaryContainer"
+                    android:textColor="@color/hero_on"
                     android:textStyle="bold"
                     tools:text="TM" />
 

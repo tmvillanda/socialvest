@@ -19,9 +19,22 @@
         <item name="colorError">@color/loss</item>
         <item name="colorOnError">@color/white</item>
 
+        <item name="colorSurfaceContainerLowest">@color/surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/surface_container_highest</item>
+
         <item name="android:colorBackground">@color/background</item>
         <item name="colorOnBackground">@color/on_surface</item>
         <item name="android:windowBackground">@color/background</item>
+
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="fontFamily">@font/inter</item>
+
+        <item name="materialButtonStyle">@style/Widget.Socialvest.Button</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.Socialvest.MaterialAlertDialog</item>
+        <item name="bottomNavigationStyle">@style/Widget.Socialvest.BottomNavigation</item>
 
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
@@ -35,5 +48,27 @@
         <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:windowLightStatusBar">false</item>
         <item name="android:windowLightNavigationBar">false</item>
+    </style>
+
+    <!-- Rounded, violet dialog surface. -->
+    <style name="ThemeOverlay.Socialvest.MaterialAlertDialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.Socialvest.Dialog</item>
+        <item name="colorSurface">@color/dialog_surface</item>
+        <item name="colorSurfaceContainerHigh">@color/dialog_surface</item>
+        <item name="colorOnSurface">@color/on_surface</item>
+    </style>
+
+    <style name="ShapeAppearance.Socialvest.Dialog" parent="ShapeAppearance.Material3.Corner.ExtraLarge">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">28dp</item>
+    </style>
+
+    <style name="Widget.Socialvest.BottomNavigation" parent="Widget.Material3.BottomNavigationView">
+        <item name="itemActiveIndicatorStyle">@style/Widget.Socialvest.BottomNavigationIndicator</item>
+        <item name="elevation">0dp</item>
+    </style>
+
+    <style name="Widget.Socialvest.BottomNavigationIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/secondary_container</item>
     </style>
 </resources>
