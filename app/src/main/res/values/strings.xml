@@ -424,4 +424,29 @@
     <string name="level_beginner">Pemula</string>
     <string name="level_intermediate">Menengah</string>
     <string name="level_advanced">Lanjutan</string>
+
+    <!-- Portfolio report -->
+    <string name="report_button">Laporan</string>
+    <string name="report_button_content_description">Unduh laporan portofolio</string>
+    <string name="report_dialog_title">Unduh laporan</string>
+    <string name="report_format_label">Format laporan</string>
+    <string name="report_format_text">Teks (.txt)</string>
+    <string name="report_format_pdf">PDF (.pdf)</string>
+    <string name="report_format_image">Gambar (.png)</string>
+    <string name="report_include_transactions">Sertakan riwayat transaksi</string>
+    <string name="report_dialog_hint">Laporan memakai harga tersimpan terakhir, bukan real-time. File disimpan sementara di aplikasi sampai Anda membagikan atau menyimpannya.</string>
+    <string name="report_generate">Buat laporan</string>
+    <string name="report_progress_title">Menyiapkan laporan</string>
+    <string name="report_progress_message">Mohon tunggu sebentar…</string>
+    <string name="report_share">Bagikan</string>
+    <string name="report_save">Simpan</string>
+    <string name="report_share_chooser">Bagikan laporan</string>
+    <string name="report_share_unavailable">Tidak ada aplikasi untuk membagikan laporan.</string>
+    <string name="report_result_title">Laporan siap</string>
+    <string name="report_result_message">%1$d file dibuat:\n%2$s</string>
+    <string name="report_result_single">%1$s dibuat.</string>
+    <string name="report_save_success">Laporan disimpan.</string>
+    <string name="report_save_error">Tidak dapat menyimpan laporan.</string>
+    <string name="report_error">Gagal membuat laporan.</string>
+    <string name="report_empty">Belum ada aset untuk dilaporkan.</string>
 </resources>

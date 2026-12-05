@@ -39,7 +39,7 @@ Prinsip yang dipegang sepanjang proyek:
 |---|---|
 | Autentikasi | Register, login, logout, sesi bertahan, validasi form, pesan error Firebase |
 | Profil | Lihat/edit nama, username, bio; email hanya dari sesi Auth; profil publik pengguna lain |
-| Portofolio | CRUD aset, BUY/SELL, rata-rata (average cost), unrealized & realized P/L, riwayat transaksi, hapus transaksi dengan validasi oversell |
+| Portofolio | CRUD aset, BUY/SELL, rata-rata (average cost), unrealized & realized P/L, riwayat transaksi, hapus transaksi dengan validasi oversell, **unduh laporan TXT/PDF/PNG** (opsional sertakan riwayat transaksi) lalu bagikan/simpan lewat pemilih file |
 | Refresh harga | Tombol “Refresh semua” mengambil harga kripto (CoinGecko), saham & emas (Yahoo Finance) dengan label sumber dan ringkasan hasil |
 | Cari | Katalog statis 51 simbol (26 saham IDX + 25 kripto), pencarian nama/ticker, filter Semua/Saham/Kripto, kutipan otomatis untuk semua simbol terlihat sekali saat tab dibuka, tombol "Perbarui harga" manual yang memaksa data baru, daftar gagal yang jujur |
 | Social | Feed publik, buat/edit/hapus post, like anti-duplikat, komentar + hapus komentar, profil publik penulis |
@@ -135,7 +135,12 @@ pratinjau post dan kursus.
 ![Portofolio](docs/screenshots/02_portfolio.png)
 
 Nilai portfolio, total modal, P/L, return, serta daftar aset dengan label sumber harga
-(Yahoo Finance) dan tombol “Refresh semua”.
+(Yahoo Finance) dan tombol “Refresh semua”. Tombol **Laporan** membuka dialog unduh
+laporan (TXT/PDF/PNG) dengan opsi menyertakan riwayat transaksi.
+
+![Dialog laporan](docs/screenshots/19_report_dialog.png)
+
+![Hasil laporan PNG](docs/screenshots/20_report_result.png)
 
 ### 5.3 Social
 
@@ -264,7 +269,10 @@ Dijalankan dengan `.\gradlew.bat :app:testDebugUnitTest`.
 | `PriceMathTest` | 6 | Konversi harga & pembulatan |
 | `PortfolioSummaryTest` | 5 | Total portfolio Home = Portofolio, kasus kosong/terjual semua |
 | `StarterCatalogTest` | 10 | 1 kursus playlist, 36 modul berurutan, ID unik, ID YouTube valid, durasi total, merge tanpa duplikat |
-| **Total** | **90** | **0 gagal** |
+| `PortfolioReportTest` | 7 | Ringkasan laporan sama dengan `PortfolioSummary`, total aset/transaksi, opsi riwayat, portfolio kosong, format |
+| `ReportTextRendererTest` | 5 | Isi teks TXT: judul, ringkasan, aset, riwayat opsional, catatan harga |
+| `ReportFileNameTest` | 4 | Nama file `Socialvest_Laporan_YYYY-MM-DD_HHmm`, ekstensi per format, penomoran halaman PNG |
+| **Total** | **106** | **0 gagal** |
 
 ### 6.2 Pengujian manual di emulator
 
@@ -281,6 +289,10 @@ Sudah dijalankan pada emulator Pixel 7a (API 37), light & dark mode:
 - Prefill: mengetuk hasil Cari → formulir terisi (Avalanche/AVAX/Kripto, Rp130.056) →
   simpan → aset muncul di Portofolio dan total berubah menjadi Rp680.056 (2 aset).
 - Social: buat/edit/hapus post, like/unlike (tanpa duplikat), komentar, profil publik.
+- Laporan: dialog TXT/PDF/PNG terbaca di light & dark mode; TXT dengan riwayat transaksi
+  berisi ringkasan + 1 aset + 1 transaksi; PDF 1 halaman A4 (raster 2x) dan PNG 1080px
+  sesuai tinggi konten; tombol Bagikan membuka share sheet dan Simpan membuka pemilih file
+  Android (file TXT/PNG/PDF benar-benar tersimpan di folder Download).
 - Learn: katalog bawaan tanpa seed menampilkan 1 kursus/36 modul; enroll; modul 1 diputar
   di embed YouTube (`0:01 / 7:32`) dengan kontrol lengkap; "Buka di YouTube" membuka video
   yang sama; "Tandai selesai" menghasilkan `1 dari 36` (2%) dan centang modul; status
@@ -327,6 +339,9 @@ tersimpan) kini diuji end-to-end memakai katalog playlist bawaan, tanpa seed man
 - **Progres belajar hanya status selesai** per modul; posisi tontonan tidak disimpan.
 - **Satu portfolio per akun**, tanpa multi-currency dan tanpa grafik performa (grafik di
   luar cakupan brief).
+- **Laporan PDF bersifat raster.** Halaman dirender sebagai gambar agar tidak menambah
+  library PDF; teks di dalam PDF tidak bisa dipilih/dicari. Laporan PNG yang sangat panjang
+  dipecah menjadi beberapa file (`_1`, `_2`, dst.).
 - **Feed maksimal 100 post per sesi** dan tanpa pencarian/filter topik.
 - Semua keterbatasan lain didokumentasikan di `SETUP.md` bagian 14.
 

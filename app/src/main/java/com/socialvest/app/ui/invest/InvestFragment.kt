@@ -1,11 +1,15 @@
 package com.socialvest.app.ui.invest
 
+import android.app.Activity
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AlertDialog
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
@@ -16,15 +20,22 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.socialvest.app.R
+import com.socialvest.app.SocialvestApp
+import com.socialvest.app.databinding.DialogReportExportBinding
 import com.socialvest.app.databinding.FragmentInvestBinding
 import com.socialvest.app.domain.price.ManualReason
 import com.socialvest.app.domain.price.PriceFailureReason
+import com.socialvest.app.domain.report.PortfolioReportBuilder
+import com.socialvest.app.domain.report.ReportFormat
 import com.socialvest.app.ui.auth.LoginActivity
+import com.socialvest.app.ui.report.ReportExporter
 import com.socialvest.app.utils.Display
 import com.socialvest.app.viewmodel.InvestUiState
 import com.socialvest.app.viewmodel.InvestViewModel
 import com.socialvest.app.viewmodel.PriceRefreshSummary
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
+import java.io.File
 
 /**
  * Phase 3 Invest tab: portfolio summary plus the asset list. Numbers are
@@ -38,6 +49,16 @@ class InvestFragment : Fragment() {
 
     private val viewModel: InvestViewModel by viewModels { InvestViewModel.Factory }
     private var assetAdapter: AssetAdapter? = null
+
+    private var pendingSaveFiles: List<File> = emptyList()
+    private var pendingSaveIndex = 0
+    private var pendingSaveFormat: ReportFormat = ReportFormat.TEXT
+
+    private val saveLauncher = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        handleSaveResult(result.resultCode, result.data?.data)
+    }
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -63,6 +84,7 @@ class InvestFragment : Fragment() {
         }
 
         binding.buttonRefreshPrices.setOnClickListener { confirmRefresh() }
+        binding.buttonReport.setOnClickListener { showReportDialog() }
 
         observeState()
     }
@@ -103,6 +125,8 @@ class InvestFragment : Fragment() {
         binding.buttonRefreshPrices.isVisible = hasAssets
         binding.buttonRefreshPrices.isEnabled =
             hasAssets && !state.isRefreshing && !state.isLoading
+        binding.buttonReport.isVisible = hasAssets
+        binding.buttonReport.isEnabled = hasAssets && !state.isLoading
         binding.progressRefresh.isVisible = state.isRefreshing
         binding.textRefreshStatus.isVisible = state.isRefreshing
         if (state.isRefreshing) {
@@ -266,6 +290,166 @@ class InvestFragment : Fragment() {
             }
         )
         requireActivity().finish()
+    }
+
+    // ---------------- portfolio report ----------------
+
+    private fun showReportDialog() {
+        if (viewModel.uiState.value.rows.isEmpty()) {
+            toast(R.string.report_empty)
+            return
+        }
+
+        val dialogBinding = DialogReportExportBinding.inflate(layoutInflater)
+        val dialog = MaterialAlertDialogBuilder(requireContext())
+            .setTitle(R.string.report_dialog_title)
+            .setView(dialogBinding.root)
+            .setNegativeButton(R.string.cancel, null)
+            .setPositiveButton(R.string.report_generate, null)
+            .create()
+
+        dialog.setOnShowListener {
+            dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+                val format = when {
+                    dialogBinding.radioReportPdf.isChecked -> ReportFormat.PDF
+                    dialogBinding.radioReportImage.isChecked -> ReportFormat.IMAGE
+                    else -> ReportFormat.TEXT
+                }
+                val includeTransactions = dialogBinding.checkReportTransactions.isChecked
+                dialog.dismiss()
+                generateReport(format, includeTransactions)
+            }
+        }
+        dialog.show()
+    }
+
+    private fun generateReport(format: ReportFormat, includeTransactions: Boolean) {
+        val state = viewModel.uiState.value
+        if (state.rows.isEmpty()) {
+            toast(R.string.report_empty)
+            return
+        }
+
+        val app = requireActivity().application as SocialvestApp
+        val exporter = ReportExporter(requireContext())
+        val progress = MaterialAlertDialogBuilder(requireContext())
+            .setTitle(R.string.report_progress_title)
+            .setMessage(R.string.report_progress_message)
+            .setCancelable(false)
+            .show()
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            try {
+                val uid = app.authRepository.currentUserId()
+                val profile = uid?.let {
+                    runCatching { app.authRepository.loadProfile(it) }.getOrNull()
+                }
+                val transactions = if (includeTransactions) {
+                    app.investmentRepository.allTransactions()
+                } else {
+                    emptyList()
+                }
+                val report = PortfolioReportBuilder.build(
+                    assets = state.rows.map { it.asset },
+                    ownerName = profile?.fullName.orEmpty(),
+                    ownerUsername = profile?.username.orEmpty(),
+                    transactions = transactions,
+                    generatedAtMillis = System.currentTimeMillis(),
+                    includeTransactions = includeTransactions
+                )
+                val files = exporter.export(report, format)
+                progress.dismiss()
+                showReportResult(files, format)
+            } catch (cancellation: CancellationException) {
+                progress.dismiss()
+                throw cancellation
+            } catch (throwable: Throwable) {
+                progress.dismiss()
+                toast(R.string.report_error)
+            }
+        }
+    }
+
+    private fun showReportResult(files: List<File>, format: ReportFormat) {
+        if (files.isEmpty()) {
+            toast(R.string.report_error)
+            return
+        }
+
+        val names = files.joinToString("\n") { it.name }
+        val message = if (files.size == 1) {
+            getString(R.string.report_result_single, names)
+        } else {
+            getString(R.string.report_result_message, files.size, names)
+        }
+
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(R.string.report_result_title)
+            .setMessage(message)
+            .setNegativeButton(android.R.string.cancel, null)
+            .setNeutralButton(R.string.report_save) { _, _ -> saveReport(files, format) }
+            .setPositiveButton(R.string.report_share) { _, _ ->
+                val intent = ReportExporter(requireContext()).shareIntent(files, format)
+                runCatching { startActivity(intent) }
+                    .onFailure { toast(R.string.report_share_unavailable) }
+            }
+            .show()
+    }
+
+    private fun saveReport(files: List<File>, format: ReportFormat) {
+        if (files.isEmpty()) {
+            toast(R.string.report_save_error)
+            return
+        }
+        pendingSaveFiles = files
+        pendingSaveIndex = 0
+        pendingSaveFormat = format
+        launchNextSave()
+    }
+
+    private fun launchNextSave() {
+        val file = pendingSaveFiles.getOrNull(pendingSaveIndex)
+        if (file == null) {
+            finishSaveQueue()
+            return
+        }
+
+        val intent = Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
+            addCategory(Intent.CATEGORY_OPENABLE)
+            type = pendingSaveFormat.mimeType
+            putExtra(Intent.EXTRA_TITLE, file.name)
+        }
+        runCatching { saveLauncher.launch(intent) }
+            .onFailure {
+                toast(R.string.report_save_error)
+                finishSaveQueue()
+            }
+    }
+
+    private fun handleSaveResult(resultCode: Int, destination: Uri?) {
+        if (resultCode != Activity.RESULT_OK || destination == null) {
+            finishSaveQueue()
+            return
+        }
+
+        val file = pendingSaveFiles.getOrNull(pendingSaveIndex)
+        if (file == null) {
+            finishSaveQueue()
+            return
+        }
+
+        val exporter = ReportExporter(requireContext())
+        viewLifecycleOwner.lifecycleScope.launch {
+            val saved = runCatching { exporter.copyTo(file, destination) }.isSuccess
+            toast(if (saved) R.string.report_save_success else R.string.report_save_error)
+            pendingSaveIndex++
+            if (pendingSaveIndex < pendingSaveFiles.size) launchNextSave() else finishSaveQueue()
+        }
+    }
+
+    private fun finishSaveQueue() {
+        pendingSaveFiles = emptyList()
+        pendingSaveIndex = 0
     }
 
     companion object {

@@ -148,6 +148,21 @@ class InvestmentRepository(
             .documents
             .map(Transaction::fromSnapshot)
 
+    /**
+     * Every transaction of the signed-in user, newest first. Used only by the
+     * portfolio report so the exported history matches the stored records.
+     */
+    suspend fun allTransactions(): List<Transaction> {
+        val userId = requireUserId()
+        return transactions
+            .whereEqualTo(Transaction.FIELD_USER_ID, userId)
+            .get()
+            .await()
+            .documents
+            .map(Transaction::fromSnapshot)
+            .sortedByDescending { it.dateMillis() }
+    }
+
     // ---------------- asset writes ----------------
 
     /**

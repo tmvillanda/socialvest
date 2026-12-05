@@ -6,7 +6,7 @@ opsional karena katalog playlist sudah dibundel di aplikasi).
 
 Brief lengkap ada di [`Socialvest_Project_Brief.md`](Socialvest_Project_Brief.md).
 Laporan ringkas untuk presentasi/pengumpulan (fitur, arsitektur, screenshot, hasil uji)
-ada di [`LAPORAN_UAS.md`](LAPORAN_UAS.md).
+ada di [`LAPORAN.md`](LAPORAN.md).
 
 ---
 
@@ -25,6 +25,7 @@ ada di [`LAPORAN_UAS.md`](LAPORAN_UAS.md).
 | 7 | Uji acceptance criteria + dokumentasi akhir | **Selesai** — semua kriteria dipetakan di bagian 16; kriteria 10–11 kini lulus end-to-end karena modul sudah tersedia di katalog bawaan |
 | 8 | Redesign navigasi + tab Cari + prefill aset | **Selesai** — Profile pindah ke drawer kiri, bottom navigation menjadi **Home · Social · Cari · Learn · Portofolio**. Tab Cari memakai katalog 51 simbol dan kutipan on-demand (Yahoo/CoinGecko) berlabel sumber & jam; mengetuk hasil mengisi formulir aset, bukan mengeksekusi transaksi. Diuji di emulator: kutipan tampil, prefill tersimpan, total Portofolio ikut berubah |
 | 9 | Akun & keamanan, tema, dokumen legal | **Selesai** — reset kata sandi Firebase (nyata, dengan catatan batas akun demo), tema Sistem/Terang/Gelap persisten lewat `SharedPreferences`, halaman Syarat penggunaan & Kebijakan privasi statis. Suite kini **90 unit test hijau**; seluruh alur diuji di emulator |
+| 10 | Unduh laporan portofolio (TXT/PDF/PNG) | **Selesai** — tombol **Laporan** di tab Portofolio membuka dialog format + opsi riwayat transaksi; laporan memakai angka yang sama dengan ringkasan Portofolio. TXT memakai renderer teks murni, PDF & PNG dirender lewat Canvas platform (tanpa library tambahan). Bisa dibagikan (`FileProvider`) atau disimpan lewat SAF. Suite kini **106 unit test hijau**; TXT/PDF/PNG, share, dan simpan diuji di emulator (light & dark mode) |
 
 Semua tab utama sekarang berisi data nyata. Tab Home hanya membaca data milik akun yang
 sedang masuk (portfolio difilter UID) dan menampilkan pratinjau terbatas; daftar lengkap
@@ -705,6 +706,28 @@ Belum diuji manual (disarankan saat demo):
   per field, tidak ada data tersimpan.
 - **Jual semua unit**: setelah semua unit terjual, nilai dan rata-rata harus
   tampil `—` (bukan Rp0 yang menyesatkan).
+
+---
+
+### Checklist laporan portofolio (Fase 10)
+
+Sudah dijalankan di emulator Pixel 7a dengan 1 aset (BBCA, 100 unit):
+
+1. **Tombol Laporan** hanya tampil saat portfolio punya aset; akun kosong menyembunyikan
+   tombol dan menampilkan empty state seperti biasa.
+2. **Dialog** menampilkan tiga format (Teks/PDF/Gambar) dan checkbox "Sertakan riwayat
+   transaksi" (default mati). Dialog terbaca di light & dark mode.
+3. **TXT** dengan riwayat berisi ringkasan (nilai, modal, unrealized/realisasi, return),
+   daftar aset, dan riwayat transaksi; totalnya sama dengan ringkasan tab Portofolio.
+4. **PDF** 1 halaman A4, teks tajam (dirender 2x lalu dipasang di halaman PDF), tetap
+   memakai tema terang meski aplikasi sedang gelap.
+5. **PNG** 1080px dengan tinggi mengikuti isi (bukan halaman kosong panjang); laporan
+   sangat panjang dipecah menjadi beberapa file `_1`, `_2`, dst.
+6. **Bagikan** membuka share sheet Android lewat `FileProvider`.
+7. **Simpan** membuka pemilih file (SAF) dengan nama `Socialvest_Laporan_YYYY-MM-DD_HHmm`;
+   file TXT/PDF/PNG benar-benar tersimpan di folder Download.
+8. **Unit test**: `PortfolioReportTest` (7), `ReportTextRendererTest` (5),
+   `ReportFileNameTest` (4) hijau; total suite **106 test, 0 gagal**.
 
 ---
 

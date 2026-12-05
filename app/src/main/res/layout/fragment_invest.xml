@@ -190,6 +190,17 @@
                     app:iconGravity="textStart"
                     app:iconPadding="@dimen/spacing_xs" />
 
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/button_report"
+                    style="@style/Widget.Material3.Button.TextButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:contentDescription="@string/report_button_content_description"
+                    android:text="@string/report_button"
+                    app:icon="@drawable/ic_document"
+                    app:iconGravity="textStart"
+                    app:iconPadding="@dimen/spacing_xs" />
+
             </LinearLayout>
 
             <com.google.android.material.progressindicator.LinearProgressIndicator

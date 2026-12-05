@@ -22,6 +22,9 @@ return), pratinjau 3 post terbaru dan 2 kursus unggulan, serta shortcut ke tab l
 - Penjualan melebihi jumlah kepemilikan ditolak.
 - **Refresh harga** semi-otomatis dari Yahoo Finance (saham IDX) dan CoinGecko (kripto),
   selalu disertai label sumber dan waktu pengambilan.
+- **Unduh laporan** portofolio sebagai **TXT, PDF, atau PNG**, dengan opsi menyertakan
+  riwayat transaksi. Angkanya sama persis dengan ringkasan tab Portofolio, lalu bisa
+  dibagikan atau disimpan lewat pemilih file Android.
 
 ### Social
 Feed komunitas untuk berbagi pengalaman: membuat/mengedit/menghapus post, like
@@ -61,6 +64,10 @@ Kebijakan Privasi, serta catatan privasi yang jujur (tanpa toggle palsu).
 |---|---|---|
 | ![Profil](docs/screenshots/06_profile.png) | ![Settings](docs/screenshots/13_settings.png) | ![Dark](docs/screenshots/14_home_dark.png) |
 
+| Unduh laporan | Hasil laporan (PNG) |
+|---|---|
+| ![Dialog laporan](docs/screenshots/19_report_dialog.png) | ![Laporan](docs/screenshots/20_report_result.png) |
+
 ## Teknologi
 
 | Bagian | Teknologi |
@@ -72,7 +79,7 @@ Kebijakan Privasi, serta catatan privasi yang jujur (tanpa toggle palsu).
 | Build | Android Gradle Plugin 9.4.1, Gradle 9.6.0 |
 | SDK | `compileSdk 37`, `targetSdk 36`, `minSdk 24` |
 | Uang & kuantitas | `Long` sen dan `Long` × 1.000.000, perkalian memakai `BigInteger`/`BigDecimal` |
-| Pengujian | 90 unit test JVM (`PortfolioCalculatorTest`, `LearningTest`, `StarterCatalogTest`, dll.) |
+| Pengujian | 106 unit test JVM (`PortfolioCalculatorTest`, `LearningTest`, `StarterCatalogTest`, `PortfolioReportTest`, dll.) |
 
 Struktur paket utama:
 
@@ -132,6 +139,8 @@ distribusi produksi.
 - Feed Social dapat dibaca oleh semua pengguna yang sudah masuk. Jangan memposting data
   pribadi.
 - Aplikasi tidak mengunggah foto dan tidak memakai Firebase Storage.
+- File laporan dibuat sementara di cache aplikasi lalu dibagikan/disimpan lewat sistem;
+  laporan tidak diunggah ke server mana pun.
 
 ## Batasan yang diketahui
 
@@ -140,6 +149,9 @@ distribusi produksi.
   **Buka di YouTube**).
 - Progres belajar menyimpan **status selesai** per modul, bukan posisi tontonan terakhir.
 - Satu portofolio per akun, tanpa multi-currency dan tanpa grafik performa.
+- Laporan **PDF dirender sebagai gambar** (teks tidak bisa dipilih/dicari) karena aplikasi
+  tidak memakai library PDF tambahan; laporan **PNG** bisa terdiri dari beberapa file bila
+  isinya sangat panjang.
 - Kutipan harga bukan real-time dan tidak diperbarui otomatis; selalu ada label sumber.
 - Katalog Cari bersifat statis (51 simbol pilihan), bukan seluruh bursa.
 - Notifikasi dan pilihan bahasa belum tersedia; keduanya dijelaskan secara jujur di
