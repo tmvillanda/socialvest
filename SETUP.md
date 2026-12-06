@@ -636,7 +636,7 @@ Rp5.500):
    Learn.
 5. **Settings light mode**: data akun benar, empat catatan privasi tampil, disclaimer
    wajib tampil utuh, kebijakan penghapusan data menjelaskan keterbatasannya, versi
-   "0.1.0", dan tombol "Keluar" memakai warna error (dialog konfirmasi tidak dieksekusi
+   "1.1-demo", dan tombol "Keluar" memakai warna error (dialog konfirmasi tidak dieksekusi
    agar sesi demo tetap aktif).
 6. **Dark mode**: Home dan Settings (kartu akun/privasi, kartu disclaimer, tombol
    outlined, chip avatar) tetap terbaca; tidak ada crash di logcat.
