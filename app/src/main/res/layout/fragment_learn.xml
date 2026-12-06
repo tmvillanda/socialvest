@@ -39,19 +39,7 @@
                 android:lineSpacingExtra="3dp"
                 android:textAppearance="@style/TextAppearance.Socialvest.Caption"
                 android:textColor="@color/hero_on_muted"
-                tools:text="36 video dari kanal Saham dari Nol. Video diputar langsung dari YouTube; aplikasi tidak mengunduh materi." />
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/button_playlist"
-                style="@style/Widget.Material3.Button.TextButton"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="end"
-                android:layout_marginTop="@dimen/spacing_xs"
-                android:text="@string/learn_source_open"
-                android:textColor="@color/hero_on"
-                app:icon="@drawable/ic_play_circle"
-                app:iconTint="@color/hero_on" />
+                tools:text="131 video dari 9 kursus di 3 kanal: Saham dari Nol, Akademi Crypto, dan Cryptowave. Video diputar langsung dari YouTube; aplikasi tidak mengunduh materi." />
 
         </LinearLayout>
 

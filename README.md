@@ -37,9 +37,11 @@ diambil bertahap agar tetap ramah ke penyedia data, lalu bisa langsung dipakai u
 mengisi formulir aset.
 
 ### Learn
-- Katalog kursus berbasis playlist YouTube **"Belajar Saham dari Nol!"** dari kanal
-  **Saham dari Nol** — 36 video, urut sesuai playlist, langsung tersedia tanpa perlu
-  menyiapkan data tambahan.
+- Katalog **9 kursus (131 modul)** dari tiga kanal YouTube: **Saham dari Nol**,
+  **Akademi Crypto**, dan **Cryptowave** — langsung tersedia tanpa perlu menyiapkan
+  data tambahan.
+- Materi disusun kronologis (video terlama ke terbaru, episode/modul menaik): dasar
+  saham, laporan keuangan, strategi investasi, hingga trading kripto.
 - Ikuti kursus (enroll), buka detail untuk melihat silabus dan durasi tiap modul.
 - Video diputar lewat **embed resmi YouTube** di dalam aplikasi, dengan tombol
   **Buka di YouTube** sebagai alternatif.
@@ -79,7 +81,7 @@ Kebijakan Privasi, serta catatan privasi yang jujur (tanpa toggle palsu).
 | Build | Android Gradle Plugin 9.4.1, Gradle 9.6.0 |
 | SDK | `compileSdk 37`, `targetSdk 36`, `minSdk 24` |
 | Uang & kuantitas | `Long` sen dan `Long` × 1.000.000, perkalian memakai `BigInteger`/`BigDecimal` |
-| Pengujian | 106 unit test JVM (`PortfolioCalculatorTest`, `LearningTest`, `StarterCatalogTest`, `PortfolioReportTest`, dll.) |
+| Pengujian | 109 unit test JVM (`PortfolioCalculatorTest`, `LearningTest`, `StarterCatalogTest`, `PortfolioReportTest`, dll.) |
 
 Struktur paket utama:
 
@@ -147,6 +149,8 @@ distribusi produksi.
 - Video Learn milik pihak ketiga; aplikasi hanya memutar/menautkan dari YouTube. Bila
   pemilik video membatasi embed, video tidak bisa diputar di aplikasi (gunakan tombol
   **Buka di YouTube**).
+- Katalog Learn hanya memuat playlist publik. Playlist yang seluruh videonya khusus
+  anggota kanal tidak dapat diputar lewat embed, sehingga tidak disertakan.
 - Progres belajar menyimpan **status selesai** per modul, bukan posisi tontonan terakhir.
 - Satu portofolio per akun, tanpa multi-currency dan tanpa grafik performa.
 - Laporan **PDF dirender sebagai gambar** (teks tidak bisa dipilih/dicari) karena aplikasi
@@ -160,7 +164,8 @@ distribusi produksi.
 
 ## Kredit
 
-Materi video pada tab Learn dibuat oleh kanal YouTube **Saham dari Nol** dan tetap
-menjadi hak milik pembuatnya. Aplikasi ini tidak mengunduh, menyimpan, atau mengunggah
-ulang video; pemutaran dilakukan melalui embed resmi YouTube dan selalu menyertakan
+Materi video pada tab Learn dibuat oleh kanal YouTube **Saham dari Nol**,
+**Akademi Crypto**, dan **Cryptowave** dan tetap menjadi hak milik masing-masing
+pembuatnya. Aplikasi ini tidak mengunduh, menyimpan, atau mengunggah ulang video;
+pemutaran dilakukan melalui embed resmi YouTube dan setiap kursus selalu menyertakan
 tautan ke playlist aslinya.

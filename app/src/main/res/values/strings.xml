@@ -377,8 +377,7 @@
 
     <!-- Learning -->
     <string name="learn_caption">Materi video dari YouTube</string>
-    <string name="learn_source_caption">%1$d video dari kanal %2$s. Video diputar langsung dari YouTube; aplikasi tidak mengunduh materi.</string>
-    <string name="learn_source_open">Buka playlist</string>
+    <string name="learn_source_caption">%1$d video dari %2$d kursus di %3$d kanal: %4$s. Video diputar langsung dari YouTube; aplikasi tidak mengunduh materi.</string>
     <string name="learn_source_unavailable">Aplikasi YouTube atau browser tidak tersedia.</string>
     <string name="learn_module_count">%1$d modul</string>
     <string name="learn_empty_title">Belum ada kursus</string>

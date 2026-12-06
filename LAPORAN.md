@@ -12,8 +12,9 @@ menggabungkan empat hal dalam satu alur:
 2. **Cari** — katalog simbol saham IDX dan kripto dengan kutipan harga sesekali dari
    Yahoo Finance/CoinGecko, selalu berlabel sumber dan jam pengambilan.
 3. **Social** — feed komunitas untuk berbagi pengalaman, dengan like dan komentar.
-4. **Learn** — katalog kursus berbasis playlist YouTube (36 video dari kanal Saham
-   dari Nol), pemutar embed resmi, dan progres belajar per modul.
+4. **Learn** — katalog 9 kursus (131 modul) dari tiga kanal YouTube (**Saham dari
+   Nol**, **Akademi Crypto**, **Cryptowave**), pemutar embed resmi, dan progres
+   belajar per modul.
 
 Semua modul dihubungkan oleh **Home dashboard**. Bottom navigation berisi
 **Home · Social · Cari · Learn · Portofolio**. Profil bukan lagi tab: profil dibuka dari
@@ -43,7 +44,7 @@ Prinsip yang dipegang sepanjang proyek:
 | Refresh harga | Tombol “Refresh semua” mengambil harga kripto (CoinGecko), saham & emas (Yahoo Finance) dengan label sumber dan ringkasan hasil |
 | Cari | Katalog statis 51 simbol (26 saham IDX + 25 kripto), pencarian nama/ticker, filter Semua/Saham/Kripto, kutipan otomatis untuk semua simbol terlihat sekali saat tab dibuka, tombol "Perbarui harga" manual yang memaksa data baru, daftar gagal yang jujur |
 | Social | Feed publik, buat/edit/hapus post, like anti-duplikat, komentar + hapus komentar, profil publik penulis |
-| Learn | Katalog playlist bawaan **Belajar Saham dari Nol!** (36 video, kanal Saham dari Nol) tanpa seed, detail kursus + silabus durasi, tombol buka playlist, enroll, pemutar embed YouTube, tandai selesai per modul, progres bertahan setelah restart |
+| Learn | Katalog bawaan **9 kursus/131 modul** dari kanal Saham dari Nol, Akademi Crypto, dan Cryptowave tanpa seed, urutan kronologis, detail kursus + silabus durasi, tautan playlist per kursus, enroll, pemutar embed YouTube, tandai selesai per modul, progres bertahan setelah restart |
 | Home | Sapaan + avatar, ringkasan portfolio sendiri, 3 post terbaru, 2 kursus unggulan, shortcut tab (Portofolio/Social/Learn) |
 | Drawer | Header akun (inisial, nama, username, email) + navigasi ke profil, akun, pengaturan, tema, notifikasi, bahasa, privasi, dan dokumen legal |
 | Akun & keamanan | Data akun read-only, reset kata sandi nyata lewat `sendPasswordResetEmail`, hasil sukses/gagal apa adanya, catatan batas akun demo |
@@ -153,20 +154,19 @@ post adalah opini pengguna.
 
 ![Learn](docs/screenshots/04_learn.png)
 
-Banner sumber menyebut **36 video dari kanal Saham dari Nol** dan menyediakan tombol
-**Buka playlist**. Katalog berisi satu kursus playlist `Belajar Saham dari Nol!` dengan
-meta "36 modul · oleh Saham dari Nol · Pemula · Saham", status `Diikuti`, dan jumlah
-modul selesai. Katalog langsung tampil tanpa seeding; hanya enrollment/progres yang
-disimpan di Firestore.
+Banner sumber menyebut **131 video dari 9 kursus di 3 kanal: Saham dari Nol, Akademi
+Crypto, dan Cryptowave**. Katalog berisi 9 kursus publik dengan urutan kronologis,
+termasuk `Belajar Saham dari Nol!` (37 modul) dan kursus trading kripto. Katalog
+langsung tampil tanpa seeding; hanya enrollment/progres yang disimpan di Firestore.
 
 ### 5.5 Detail kursus
 
 ![Detail kursus](docs/screenshots/05_course_detail.png)
 
 Thumbnail video pertama, deskripsi netral, catatan sumber + tombol
-**Buka playlist di YouTube**, progres `1 dari 36 · 2%`, status kursus diikuti, dan silabus
-36 modul sesuai urutan playlist lengkap dengan durasi. Video tetap milik kanalnya;
-aplikasi hanya memutar/menautkan, tidak mengunduh.
+**Buka playlist di YouTube**, progres modul selesai (mis. `5 dari 37 · 13%`), status
+kursus diikuti, dan silabus 37 modul sesuai urutan kronologis lengkap dengan durasi.
+Video tetap milik kanalnya; aplikasi hanya memutar/menautkan, tidak mengunduh.
 
 ![Player modul](docs/screenshots/18_module_player.png)
 
@@ -268,11 +268,11 @@ Dijalankan dengan `.\gradlew.bat :app:testDebugUnitTest`.
 | `PriceJsonParserTest` | 6 | Parsing respons CoinGecko/Yahoo |
 | `PriceMathTest` | 6 | Konversi harga & pembulatan |
 | `PortfolioSummaryTest` | 5 | Total portfolio Home = Portofolio, kasus kosong/terjual semua |
-| `StarterCatalogTest` | 10 | 1 kursus playlist, 36 modul berurutan, ID unik, ID YouTube valid, durasi total, merge tanpa duplikat |
+| `StarterCatalogTest` | 13 | 9 kursus publik, 131 modul berurutan, ID unik, ID YouTube valid, durasi positif, kategori per kanal, merge tanpa duplikat |
 | `PortfolioReportTest` | 7 | Ringkasan laporan sama dengan `PortfolioSummary`, total aset/transaksi, opsi riwayat, portfolio kosong, format |
 | `ReportTextRendererTest` | 5 | Isi teks TXT: judul, ringkasan, aset, riwayat opsional, catatan harga |
 | `ReportFileNameTest` | 4 | Nama file `Socialvest_Laporan_YYYY-MM-DD_HHmm`, ekstensi per format, penomoran halaman PNG |
-| **Total** | **106** | **0 gagal** |
+| **Total** | **109** | **0 gagal** |
 
 ### 6.2 Pengujian manual di emulator
 
@@ -293,10 +293,11 @@ Sudah dijalankan pada emulator Pixel 7a (API 37), light & dark mode:
   berisi ringkasan + 1 aset + 1 transaksi; PDF 1 halaman A4 (raster 2x) dan PNG 1080px
   sesuai tinggi konten; tombol Bagikan membuka share sheet dan Simpan membuka pemilih file
   Android (file TXT/PNG/PDF benar-benar tersimpan di folder Download).
-- Learn: katalog bawaan tanpa seed menampilkan 1 kursus/36 modul; enroll; modul 1 diputar
-  di embed YouTube (`0:01 / 7:32`) dengan kontrol lengkap; "Buka di YouTube" membuka video
-  yang sama; "Tandai selesai" menghasilkan `1 dari 36` (2%) dan centang modul; status
-  enrollment + progres tetap sama setelah `force-stop` dan aplikasi dibuka ulang.
+- Learn: katalog bawaan tanpa seed menampilkan 9 kursus/131 modul dengan urutan
+  kronologis; enroll; modul 1 diputar di embed YouTube (`0:01 / 7:32`) dengan kontrol
+  lengkap; "Buka di YouTube" membuka video yang sama; "Tandai selesai" menambah progres
+  dan centang modul; kursus kripto (Akademi Crypto) juga dapat dibuka dan diputar;
+  status enrollment + progres tetap sama setelah `force-stop` dan aplikasi dibuka ulang.
 - Home: seluruh kartu, shortcut, buka detail post/kursus.
 - Drawer: semua item membuka layar/dialog yang benar; profil menyembunyikan bottom bar
   dan panah kembali mengembalikannya.
@@ -326,11 +327,16 @@ tersimpan) kini diuji end-to-end memakai katalog playlist bawaan, tanpa seed man
   CoinGecko. Ticker yang benar-benar ditolak sumber tetap "Harga tidak tersedia" dan bisa
   dicoba ulang.
 - **Katalog Learn dibundel di aplikasi.** Satu playlist = satu kursus; menambah playlist
-  berarti mengubah `StarterCatalog` dan merilis ulang aplikasi, atau menambahkan dokumen
+  berarti mengubah `BundledCourses` dan merilis ulang aplikasi, atau menambahkan dokumen
   `courses` lewat Console. Tidak ada admin UI/importer playlist otomatis.
-- **Video milik pihak ketiga.** Kanal Saham dari Nol dapat menghapus video, membatasi
-  embed, atau menutup playlist kapan saja; aplikasi hanya memutar/menautkan dari YouTube
-  dan tidak menyimpan salinan. Bila embed diblokir, pengguna diarahkan ke YouTube.
+- **Playlist khusus anggota tidak dimasukkan.** Empat playlist Saham dari Nol yang
+  seluruh videonya members-only (Bahasa Bisnis, Jurnal Investasi, Portofolio Palsu, dan
+  Portofolio Palsu Pendapatan Pasif) dikecualikan karena videonya tidak dapat diputar
+  lewat embed oleh pengguna biasa. Hanya playlist publik yang masuk katalog.
+- **Video milik pihak ketiga.** Kanal Saham dari Nol, Akademi Crypto, dan Cryptowave
+  dapat menghapus video, membatasi embed, atau menutup playlist kapan saja; aplikasi
+  hanya memutar/menautkan dari YouTube dan tidak menyimpan salinan. Bila embed diblokir,
+  pengguna diarahkan ke YouTube.
 - **Reset kata sandi nyata, hapus akun masih manual.** `sendPasswordResetEmail` sudah
   berfungsi, tetapi akun demo memakai domain `socialvest.test` sehingga email tidak akan
   sampai. Penghapusan akun dan seluruh data Firestore dilakukan manual oleh pengembang.
@@ -361,8 +367,8 @@ tersimpan) kini diuji end-to-end memakai katalog playlist bawaan, tanpa seed man
 
 5. Login memakai akun yang terdaftar di Firebase Authentication
    (contoh: `demo1@socialvest.test`). Kata sandi tidak dicantumkan di repo.
-6. Tab Learn langsung berisi katalog playlist bawaan (36 video) dan dapat dipakai tanpa
-   seed. Seed `courses` + `modules` di `SETUP.md` bagian 6 hanya diperlukan untuk kursus
+6. Tab Learn langsung berisi katalog 9 kursus/131 modul dan dapat dipakai tanpa seed.
+   Seed `courses` + `modules` di `SETUP.md` bagian 6 hanya diperlukan untuk kursus
    tambahan di luar playlist bawaan.
 7. Tema default mengikuti sistem. Pilihan tema diuji dengan membuka drawer →
    **Tema aplikasi**.

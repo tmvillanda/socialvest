@@ -20,12 +20,12 @@ ada di [`LAPORAN.md`](LAPORAN.md).
 | 3 | Invest: aset, transaksi, kalkulasi portfolio + unit test | **Selesai** — CRUD aset, BUY/SELL, rata-rata & P/L dihitung ulang dari transaksi, 38 unit test hijau (saat fase ini); sudah diuji di emulator (termasuk light/dark mode) |
 | 3b | Refresh harga semi-otomatis (di luar brief, disetujui) | **Selesai** — tombol "Refresh semua" mengambil harga kripto/saham/emas dari CoinGecko & Yahoo Finance, dengan label sumber + batasan yang jujur; diuji di emulator untuk 4 aset sekaligus |
 | 4 | Social: feed, post, like, komentar | **Selesai** — feed index-free dengan paging, buat/edit post (teks + topik), like anti-duplikat lewat transaksi, komentar + hapus komentar, profil publik, dan hapus post; 45 unit test hijau (saat fase ini) dan seluruh alur diuji end-to-end di emulator |
-| 5 | Learn: katalog, detail, player YouTube, progres | **Selesai** — katalog bawaan berisi kursus playlist **Belajar Saham dari Nol!** (36 video, kanal Saham dari Nol) tanpa perlu seed; detail (thumbnail, silabus, tautan playlist), enroll, pemutar embed YouTube, dan progres selesai per modul. Total suite kini **90 unit test hijau**. Seluruh alur diuji di emulator: video diputar (0:01/7:32), modul ditandai selesai (1 dari 36, 2%), dan progres bertahan setelah aplikasi ditutup lalu dibuka lagi |
-| 6 | Home dashboard, Settings, disclaimer | **Selesai** — Home menampilkan sapaan + avatar, ringkasan portfolio milik sendiri (nilai, modal, unrealized/realisasi P/L, return), 3 post terbaru, 2 kursus unggulan, dan shortcut ke tab lain; Settings berisi data akun (read-only), ringkasan privasi, disclaimer wajib, kebijakan penghapusan data, versi, dan logout. 90 unit test hijau; light & dark mode diuji di emulator |
+| 5 | Learn: katalog, detail, player YouTube, progres | **Selesai** — katalog bawaan berisi **9 kursus publik/131 modul** dari kanal Saham dari Nol, Akademi Crypto, dan Cryptowave tanpa perlu seed; detail (thumbnail, silabus, tautan playlist), enroll, pemutar embed YouTube, dan progres selesai per modul. Total suite saat fase ini **90 unit test hijau**. Seluruh alur diuji di emulator: video diputar (0:01/7:32), modul ditandai selesai, kursus kripto dapat dibuka, dan progres bertahan setelah aplikasi ditutup lalu dibuka lagi |
+| 6 | Home dashboard, Settings, disclaimer | **Selesai** — Home menampilkan sapaan + avatar, ringkasan portfolio milik sendiri (nilai, modal, unrealized/realisasi P/L, return), 3 post terbaru, 2 kursus unggulan, dan shortcut ke tab lain; Settings berisi data akun (read-only), ringkasan privasi, disclaimer wajib, kebijakan penghapusan data, versi, dan logout. 90 unit test hijau (saat fase ini); light & dark mode diuji di emulator |
 | 7 | Uji acceptance criteria + dokumentasi akhir | **Selesai** — semua kriteria dipetakan di bagian 16; kriteria 10–11 kini lulus end-to-end karena modul sudah tersedia di katalog bawaan |
 | 8 | Redesign navigasi + tab Cari + prefill aset | **Selesai** — Profile pindah ke drawer kiri, bottom navigation menjadi **Home · Social · Cari · Learn · Portofolio**. Tab Cari memakai katalog 51 simbol dan kutipan on-demand (Yahoo/CoinGecko) berlabel sumber & jam; mengetuk hasil mengisi formulir aset, bukan mengeksekusi transaksi. Diuji di emulator: kutipan tampil, prefill tersimpan, total Portofolio ikut berubah |
-| 9 | Akun & keamanan, tema, dokumen legal | **Selesai** — reset kata sandi Firebase (nyata, dengan catatan batas akun demo), tema Sistem/Terang/Gelap persisten lewat `SharedPreferences`, halaman Syarat penggunaan & Kebijakan privasi statis. Suite kini **90 unit test hijau**; seluruh alur diuji di emulator |
-| 10 | Unduh laporan portofolio (TXT/PDF/PNG) | **Selesai** — tombol **Laporan** di tab Portofolio membuka dialog format + opsi riwayat transaksi; laporan memakai angka yang sama dengan ringkasan Portofolio. TXT memakai renderer teks murni, PDF & PNG dirender lewat Canvas platform (tanpa library tambahan). Bisa dibagikan (`FileProvider`) atau disimpan lewat SAF. Suite kini **106 unit test hijau**; TXT/PDF/PNG, share, dan simpan diuji di emulator (light & dark mode) |
+| 9 | Akun & keamanan, tema, dokumen legal | **Selesai** — reset kata sandi Firebase (nyata, dengan catatan batas akun demo), tema Sistem/Terang/Gelap persisten lewat `SharedPreferences`, halaman Syarat penggunaan & Kebijakan privasi statis. Suite saat fase ini **90 unit test hijau**; seluruh alur diuji di emulator |
+| 10 | Unduh laporan portofolio (TXT/PDF/PNG) | **Selesai** — tombol **Laporan** di tab Portofolio membuka dialog format + opsi riwayat transaksi; laporan memakai angka yang sama dengan ringkasan Portofolio. TXT memakai renderer teks murni, PDF & PNG dirender lewat Canvas platform (tanpa library tambahan). Bisa dibagikan (`FileProvider`) atau disimpan lewat SAF. Suite kini **109 unit test hijau**; TXT/PDF/PNG, share, dan simpan diuji di emulator (light & dark mode) |
 
 Semua tab utama sekarang berisi data nyata. Tab Home hanya membaca data milik akun yang
 sedang masuk (portfolio difilter UID) dan menampilkan pratinjau terbatas; daftar lengkap
@@ -237,20 +237,32 @@ Authentication, dan ditampilkan di layar Profil dari sesi Auth.
 ### 6.0 Katalog bawaan (tanpa Firebase Console)
 
 Kursus default dibundel di
-`app/src/main/java/com/socialvest/app/domain/learning/StarterCatalog.kt`:
+`app/src/main/java/com/socialvest/app/domain/learning/BundledCourses.kt` dan diakses
+lewat `StarterCatalog.kt`:
 
 | Item | Nilai |
 |---|---|
-| Kursus | `Belajar Saham dari Nol!` (`starter-belajar-saham-dari-nol`) |
-| Sumber | `https://www.youtube.com/playlist?list=PLkynsxDYXZVyBn3pxYFWMRV5oeOTyjBVc` |
-| Kanal | `Saham dari Nol` (`UCswSgqh8pCrDohjvE71KUtw`) |
-| Modul | 36 video, `mod-01` … `mod-36`, urut sesuai playlist |
-| Level / kategori | `beginner` / `stock` |
-| Total durasi | ±9 jam 28 menit |
+| Kursus | **9 kursus publik** (`starter-…`) |
+| Sumber | 9 playlist YouTube publik dari 3 kanal |
+| Kanal | `Saham dari Nol`, `Akademi Crypto`, `Cryptowave` |
+| Modul | **131 video**, `mod-01` … sesuai jumlah modul, urut kronologis |
+| Level / kategori | `beginner`/`intermediate`; `stock` (6 kursus) dan `crypto` (3 kursus) |
+| Total durasi | ±33 jam 32 menit |
+
+| Kanal | Kursus | Modul |
+|---|---:|---:|
+| Saham dari Nol | 6 | 97 |
+| Akademi Crypto | 1 | 15 |
+| Cryptowave | 2 | 19 |
+| **Total** | **9** | **131** |
+
+Empat playlist Saham dari Nol yang seluruh videonya *members-only* (Bahasa Bisnis,
+Jurnal Investasi, Portofolio Palsu, Portofolio Palsu Pendapatan Pasif) tidak dimasukkan
+karena tidak dapat diputar lewat embed oleh pengguna biasa.
 
 Katalog ini tampil tanpa seed dan digabungkan dengan kursus Firestore oleh
 `LearningRepository.coursesFlow()`. Untuk mengganti/menambah playlist, edit
-`StarterCatalog` lalu rilis ulang aplikasi. ID `starter-…` selalu dilayani dari katalog
+`BundledCourses` lalu rilis ulang aplikasi. ID `starter-…` selalu dilayani dari katalog
 bawaan; ID lain dibaca dari Firestore.
 
 ### 6.1 (Opsional) Dokumen `courses/{courseId}` di Firestore
@@ -466,7 +478,7 @@ Belum diuji manual (disarankan saat demo):
 
 | Path | Isi |
 |---|---|
-| `StarterCatalog.kt` (kode) | Katalog bawaan: 1 kursus playlist + 36 modul; tidak perlu seed |
+| `StarterCatalog.kt` / `BundledCourses.kt` (kode) | Katalog bawaan: 9 kursus publik + 131 modul; tidak perlu seed |
 | `courses/{courseId}` | `title`, `description`, `thumbnailUrl`, `instructorId`, `instructorName`, `category`, `level`, `isPublished`, `sourceUrl`, `sortOrder`, `createdAt` |
 | `courses/{courseId}/modules/{moduleId}` | `title`, `description`, `youtubeVideoId`, `videoUrl`, `durationSeconds`, `order` |
 | `enrollments/{uid}_{courseId}` | `userId`, `courseId`, `status` (`in_progress`/`completed`), `enrolledAt` |
@@ -495,10 +507,11 @@ yang disimpan.
 
 ### 10.3 Perilaku
 
-- **Sumber katalog**: tab Learn menampilkan banner "36 video dari kanal Saham dari Nol"
-  + tombol **Buka playlist**. Detail kursus juga menampilkan tautan playlist dan atribusi
-  bahwa video diputar dari YouTube tanpa diunduh. Katalog bawaan tidak memerlukan
-  koneksi ke `courses`, tetapi enrollment/progres tetap butuh login Firebase.
+- **Sumber katalog**: tab Learn menampilkan banner "131 video dari 9 kursus di 3 kanal:
+  Saham dari Nol, Akademi Crypto, dan Cryptowave". Detail kursus menampilkan tautan
+  playlist masing-masing dan atribusi bahwa video diputar dari YouTube tanpa diunduh.
+  Katalog bawaan tidak memerlukan koneksi ke `courses`, tetapi enrollment/progres tetap
+  butuh login Firebase.
 - **Enroll**: tombol "Mulai kursus" membuat `enrollments/{uid}_{courseId}` berstatus
   `in_progress`; setelah itu tombol menjadi nonaktif bertuliskan "Kursus diikuti".
   Menandai modul selesai juga otomatis membuat enrollment bila belum ada.
@@ -524,28 +537,30 @@ yang disimpan.
 Dijalankan di emulator `Pixel_7a` dengan akun `demo1`, **tanpa seed Firestore** (koleksi
 `courses` kosong; katalog berasal dari `StarterCatalog`):
 
-1. **Katalog**: tab Learn menampilkan banner "36 video dari kanal Saham dari Nol" +
-   tombol **Buka playlist**, lalu "1 kursus" dan kartu `Belajar Saham dari Nol!` dengan
-   meta "36 modul · oleh Saham dari Nol · Pemula · Saham". Status awal "Belum dimulai".
+1. **Katalog**: tab Learn menampilkan banner "131 video dari 9 kursus di 3 kanal:
+   Saham dari Nol, Akademi Crypto, dan Cryptowave", lalu "9 kursus" dan kartu tiap
+   kursus (mis. `Belajar Saham dari Nol!` dengan meta "37 modul · oleh Saham dari Nol ·
+   Pemula · Saham"). Status awal "Belum dimulai".
 2. **Detail**: thumbnail video pertama tampil, deskripsi, catatan sumber + tombol
-   **Buka playlist di YouTube**, progres "0 dari 36 modul selesai · 0% selesai",
-   tombol "Mulai kursus", dan daftar modul 1–36 lengkap dengan durasi.
+   **Buka playlist di YouTube**, progres "0 dari 37 modul selesai · 0% selesai",
+   tombol "Mulai kursus", dan daftar modul lengkap dengan durasi.
 3. **Enroll**: "Mulai kursus" → tombol menjadi "Kursus diikuti" (nonaktif); kartu Learn
    menampilkan chip `Diikuti`. Enrollment tersimpan di Firestore dan bertahan setelah
    aplikasi ditutup.
 4. **Player**: modul 1 menampilkan thumbnail embed YouTube; setelah play, indikator
    berjalan `0:01 / 7:32` dan kontrol volume/CC/pengaturan tampil. Tombol
-   **Buka di YouTube** membuka video yang sama di aplikasi YouTube.
+   **Buka di YouTube** membuka video yang sama di aplikasi YouTube. Kursus kripto
+   (Akademi Crypto) juga berhasil dibuka dan diputar.
 5. **Progres**: "Tandai selesai" → tombol berubah menjadi "Batalkan selesai", modul
-   mendapat centang, detail menampilkan "1 dari 36 modul selesai · 2% selesai", dan
-   kartu Learn menampilkan "1 modul selesai". Setelah `force-stop` + buka ulang,
-   enrollment dan progres tetap sama (dibaca dari Firestore).
+   mendapat centang, detail menampilkan progres bertambah, dan kartu Learn menampilkan
+   jumlah modul selesai. Setelah `force-stop` + buka ulang, enrollment dan progres tetap
+   sama (dibaca dari Firestore).
 6. **Embed bermasalah**: bila suatu video menonaktifkan embed, YouTube menampilkan
    pesan error di dalam WebView; tombol **Buka di YouTube** tetap menjadi fallback yang
    jujur (aplikasi tidak memaksa unduh).
 7. **Dark mode**: katalog, detail, daftar modul, dan banner sumber tetap terbaca.
-8. **Unit test**: `StarterCatalogTest` (10) + `LearningTest` (12) hijau; total suite
-   **90 test, 0 gagal**. `assembleDebug` juga berhasil.
+8. **Unit test**: `StarterCatalogTest` (13) + `LearningTest` (12) hijau; total suite
+   **109 test, 0 gagal**. `assembleDebug` juga berhasil.
 
 Catatan: pada emulator, frame video sempat tampak hitam saat decoder masih dimuat;
 setelah beberapa detik thumbnail/kontrol muncul dan pemutaran berjalan. Ini bukan error
@@ -615,7 +630,7 @@ Rp5.500):
 2. **Pratinjau post**: post demo tampil dengan penulis, waktu, isi, dan "0 suka ·
    0 komentar"; tap membuka layar Postingan yang sama dengan feed.
 3. **Pratinjau kursus**: "Belajar Saham dari Nol!" tampil dengan thumbnail video pertama
-   dan meta 36 modul/instruktur/level/kategori; tap membuka Detail kursus.
+   dan meta 37 modul/instruktur/level/kategori; tap membuka Detail kursus.
 4. **Shortcut**: "Portofolio", "Social", "Learn" memilih tab yang sesuai pada bottom
    navigation; "Lihat semua" pada post membuka tab Social dan pada kursus membuka tab
    Learn.
@@ -669,7 +684,7 @@ Sudah dijalankan dan lolos:
 9. **Hapus aset**: konfirmasi → aset + seluruh transaksinya hilang, layar detail
    tertutup sendiri dengan toast "Aset dan riwayat transaksinya dihapus.", daftar
    aset kembali benar.
-10. **Unit test**: `.\gradlew.bat :app:testDebugUnitTest` → 90 test hijau
+10. **Unit test**: `.\gradlew.bat :app:testDebugUnitTest` → seluruh suite (109 test) hijau
     (rata-rata, fee, jual sebagian/semua, oversell, urutan tanggal, parsing
     `10.000` vs `10.5`, format rupiah, resolusi simbol, konversi USD→IDR & emas/gram,
     parser CoinGecko/Yahoo, ringkasan portfolio, urutan feed sosial, progres belajar,
@@ -727,7 +742,7 @@ Sudah dijalankan di emulator Pixel 7a dengan 1 aset (BBCA, 100 unit):
 7. **Simpan** membuka pemilih file (SAF) dengan nama `Socialvest_Laporan_YYYY-MM-DD_HHmm`;
    file TXT/PDF/PNG benar-benar tersimpan di folder Download.
 8. **Unit test**: `PortfolioReportTest` (7), `ReportTextRendererTest` (5),
-   `ReportFileNameTest` (4) hijau; total suite **106 test, 0 gagal**.
+   `ReportFileNameTest` (4) hijau; total suite **109 test, 0 gagal**.
 
 ---
 
@@ -1020,7 +1035,7 @@ kini diuji end-to-end memakai katalog bawaan tanpa seed manual.
 | 8 | Menambah & melihat komentar | Lulus | Fase 4: komentar + hapus komentar, sinkron real-time |
 | 9 | Katalog & detail kursus | Lulus | Fase 5: `limit(50)` + urutan klien, detail dengan silabus/thumbnail |
 | 10 | Memutar video kursus resmi | Lulus | Modul 1 playlist "Belajar Saham dari Nol!" diputar di embed YouTube (0:01 / 7:32) dengan kontrol lengkap; "Buka di YouTube" membuka video yang sama |
-| 11 | Progres belajar tersimpan & terbaca | Lulus | "Tandai selesai" → 1 dari 36 (2%), centang modul, dan kartu Learn "1 modul selesai"; tetap sama setelah `force-stop` + buka ulang (Firestore) |
+| 11 | Progres belajar tersimpan & terbaca | Lulus | "Tandai selesai" → progres bertambah (mis. 1 dari 37), centang modul, dan kartu Learn menampilkan jumlah modul selesai; tetap sama setelah `force-stop` + buka ulang (Firestore) |
 | 12 | Bottom navigation membuka modul yang benar | Lulus | Fase 8: lima tab **Home · Social · Cari · Learn · Portofolio**; Profile lewat drawer, shortcut Home, "Lihat semua" |
 | 13 | Loading, empty, validation, error state | Lulus | Diuji di Portofolio/Cari/Social/Learn/Home/Settings (spinner, empty state jujur, pesan + "Coba lagi") |
 | 14 | Tidak crash pada alur demo utama | Lulus | Logcat bersih setelah Fase 4-6; tidak ada `FATAL EXCEPTION` |
@@ -1037,9 +1052,9 @@ kini diuji end-to-end memakai katalog bawaan tanpa seed manual.
    total berubah.
 5. Social: buat post singkat, like/unlike, buka detail dan tambah komentar (akun kedua
    opsional; like/unlike sudah membuktikan anti-duplikat).
-6. Learn: buka katalog playlist, tunjukkan 36 modul dan tautan sumber, enroll, putar
-   modul 1, tandai selesai, lalu buka ulang aplikasi untuk membuktikan progres tetap
-   tersimpan (tidak perlu seed apa pun).
+6. Learn: buka katalog 9 kursus, tunjukkan 131 modul dan tautan sumber per kursus,
+   enroll, putar modul 1, tandai selesai, lalu buka ulang aplikasi untuk membuktikan
+   progres tetap tersimpan (tidak perlu seed apa pun).
 7. Drawer: buka menu, tunjukkan header akun, buka **Profil saya**, lalu **Akun &
    keamanan** (data read-only + catatan reset kata sandi), **Tema aplikasi** (ganti ke
    Gelap), **Notifikasi/Bahasa** (penjelasan jujur), dan **Syarat penggunaan**.

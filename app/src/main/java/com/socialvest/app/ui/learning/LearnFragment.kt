@@ -1,13 +1,10 @@
 package com.socialvest.app.ui.learning
 
-import android.content.ActivityNotFoundException
 import android.content.Intent
-import android.net.Uri
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Toast
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
@@ -58,24 +55,20 @@ class LearnFragment : Fragment() {
         binding.buttonRetry.setOnClickListener { viewModel.retry() }
         binding.textSourceCaption.text = getString(
             R.string.learn_source_caption,
-            StarterCatalog.modules(StarterCatalog.COURSE_ID)?.size ?: 0,
-            StarterCatalog.CHANNEL_NAME
+            StarterCatalog.totalModules,
+            StarterCatalog.courses.size,
+            StarterCatalog.channelNames.size,
+            formatChannelNames(StarterCatalog.channelNames)
         )
-        binding.buttonPlaylist.setOnClickListener { openPlaylist() }
 
         observeState()
     }
 
-    private fun openPlaylist() {
-        try {
-            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(StarterCatalog.PLAYLIST_URL)))
-        } catch (_: ActivityNotFoundException) {
-            Toast.makeText(
-                requireContext(),
-                R.string.learn_source_unavailable,
-                Toast.LENGTH_SHORT
-            ).show()
-        }
+    private fun formatChannelNames(channels: List<String>): String = when (channels.size) {
+        0 -> ""
+        1 -> channels.first()
+        2 -> "${channels[0]} dan ${channels[1]}"
+        else -> channels.dropLast(1).joinToString(", ") + ", dan " + channels.last()
     }
 
     private fun observeState() {
